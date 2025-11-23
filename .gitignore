@@ -1,0 +1,38 @@
+# Ignore all .md files
+*.md
+
+# Except README.md
+!README.md
+
+# Deployment scripts (optional convenience scripts)
+setup-k8s.sh
+deploy-k8s.sh
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+.dockerignore
+
+# Logs
+*.log
+

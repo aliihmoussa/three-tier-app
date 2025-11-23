@@ -1,0 +1,48 @@
+services:
+  db:
+    build: ./db
+    container_name: three-tier-db
+    environment:
+      POSTGRES_DB: messagesdb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - three-tier-network
+
+  backend:
+    build: ./backend
+    container_name: three-tier-backend
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: messagesdb
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+    ports:
+      - "5000:5000"
+    depends_on:
+      - db
+    networks:
+      - three-tier-network
+
+  frontend:
+    build: ./frontend
+    container_name: three-tier-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    networks:
+      - three-tier-network
+
+volumes:
+  postgres_data:
+
+networks:
+  three-tier-network:
+    driver: bridge
+
