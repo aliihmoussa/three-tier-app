@@ -8,6 +8,10 @@
 setup-k8s.sh
 deploy-k8s.sh
 
+# Binary files
+kubectl
+kind
+
 # Python
 __pycache__/
 *.py[cod]
